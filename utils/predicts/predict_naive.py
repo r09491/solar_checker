@@ -48,8 +48,10 @@ DEFAULT_TEMPERATURE = -45
 AVERAGE_COVER = 57
 
 EPS = 0.001      # 0.1, 0.01 ..
-SCALE = 0.850    # 0.6, 0.75, 1.00
-EXPONENT = 3.0   # 1.0, 2.0, 3.0
+#SCALE = 0.850    # 0.6, 0.75, 1.00
+#EXPONENT = 3.0   # 1.0, 2.0, 3.0
+SCALE = 0.750    # 0.6, 0.75, 1.00
+EXPONENT = 3.4   # 1.0, 2.0, 3.0
 PERCENT = 0.01
 
 """ Returns the scale factor to calc the power at a given cloud
