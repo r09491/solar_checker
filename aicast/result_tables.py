@@ -58,10 +58,10 @@ async def get_hourly_cast_watts(
     )
 
     sbsb_df =pd.DataFrame({"BAT%":sbsb_pool})
-    
-    starts = sample.index.strftime("%H:00")
-    stops = sample.index.strftime("%H:59")
-    start_stop_df =pd.DataFrame({"START":starts, "STOP":stops})
+
+    starts = sample.index.strftime("%H")
+    stops = (sample.index + pd.Timedelta(hours=1)).strftime("%H")
+    start_stop_df =pd.DataFrame({"SLOT":starts + "-" + stops})
 
     sbsb_df.reset_index(inplace = True, drop=True)
     sample.reset_index(inplace = True, drop=True)

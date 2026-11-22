@@ -389,9 +389,9 @@ async def get_predict_tables(
     c3h.rename(columns=PARTITION_2_VIEW, inplace=True)
     c3h = pd.concat([c3h[c] for c in VIEW_NAMES if c in c3h.columns], axis=1)
 
-    starts = c3h.index.strftime("%H:00")
-    stops = c3h.index.shift(1).strftime("%H:00")
-    start_stop_df = pd.DataFrame({"START":starts, "STOP":stops})
+    starts = c3h.index.strftime("%H")
+    stops = c3h.index.shift(1).strftime("%H")
+    start_stop_df = pd.DataFrame({"SLOT":starts + "-" + stops})
     c3h.reset_index(inplace=True, drop=True)
     
     watts_table = pd.concat(
