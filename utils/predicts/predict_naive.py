@@ -997,8 +997,9 @@ async def predict_naive_check(
     # Real energy per day
     real_wh = np.array([np.sum(real.iloc[h_mask]) for real in real_w], dtype=f64)
 
-    ae = np.abs(np.array(cast_wh-real_wh))
-    re = np.abs((cast_wh-real_wh)/real_wh)*100
+    ae = np.array(cast_wh-real_wh)
+    se = ae**2
+    #re = np.abs((cast_wh-real_wh)/real_wh)*100
 
     df = pd.DataFrame.from_dict({
         "DAY": tunneldays,
@@ -1006,10 +1007,15 @@ async def predict_naive_check(
         "CAST": cast_wh,
         "REAL": real_wh,
         "AE": ae,
-        "AE/H": ae/h,
-        "RE": re,
-        "RE/H": re/h,
-        "MCOV": [np.mean(tc.iloc[h_mask]) for tc in tunnelcovers]
+        "MAE": ae/h,
+        "MAE/H": ae/h/h,
+        #"SE": se,
+        #"MSE": se/h,
+        "RMSE": np.sqrt(se/h),
+        "RMSE/H": np.sqrt(se/h)/h,
+        #"RE": re,
+        #"RE/H": re/h,
+        #"MCOV": [np.mean(tc.iloc[h_mask]) for tc in tunnelcovers]
     })
     
-    return df.sort_values(by="RE/H", ascending = True)
+    return df.sort_values(by="RMSE", ascending = True)
