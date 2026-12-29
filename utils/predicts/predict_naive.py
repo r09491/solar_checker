@@ -986,7 +986,6 @@ async def predict_naive_check(
         )*tunnel_w for realcover in tunnelcovers
     ]
     
-    
     # Cast energy per day
     cast_wh = np.array([np.sum(cast.iloc[h_mask]) for cast in cast_w], dtype=f64)
 
@@ -998,8 +997,8 @@ async def predict_naive_check(
     real_wh = np.array([np.sum(real.iloc[h_mask]) for real in real_w], dtype=f64)
 
     ae = np.array(cast_wh-real_wh)
-    se = ae**2
-    #re = np.abs((cast_wh-real_wh)/real_wh)*100
+    re = abs((cast_wh -real_wh)/real_wh)*100
+    rmse = np.sqrt(ae**2/h)
 
     df = pd.DataFrame.from_dict({
         "DAY": tunneldays,
@@ -1008,13 +1007,9 @@ async def predict_naive_check(
         "REAL": real_wh,
         "AE": ae,
         "MAE": ae/h,
-        "MAE/H": ae/h/h,
-        #"SE": se,
-        #"MSE": se/h,
-        "RMSE": np.sqrt(se/h),
-        "RMSE/H": np.sqrt(se/h)/h,
-        #"RE": re,
-        #"RE/H": re/h,
+        "RE": re,
+        "MRE": re/h,
+        "RMSE": rmse,
         #"MCOV": [np.mean(tc.iloc[h_mask]) for tc in tunnelcovers]
     })
     
